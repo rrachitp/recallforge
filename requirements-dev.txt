@@ -1,4 +1,4 @@
 -r requirements.txt
 pytest>=8
 ruff>=0.5
-fsrs>=6.0
+fsrs>=6.3.4
