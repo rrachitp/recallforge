@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recallforge"
+version = "1.0.0"
+description = "Spaced-repetition study app with FSRS-6 implemented from scratch and flashcards generated from your PDFs, notes and lecture transcripts. A Windows desktop app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "rrachitp" }]
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.6", "numpy>=1.24", "httpx>=0.25", "pypdf>=4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "fsrs>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/rrachitp/recallforge"
+
+[project.scripts]
+recallforge = "recallforge.__main__:main"
+
+[project.gui-scripts]
+recallforge-app = "recallforge.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "I001", "UP007", "B023", "E731", "B905", "E741", "UP045"]
